@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rate Limiter Dashboard</title>
+</head>
+<body>
+    <h1>Welcome to the Rate Limiter Dashboard!</h1>
+    
+    <h2>Active Rate Limits:</h2>
+    <table border="1">
+        <tr>
+            <th>User</th>
+            <th>Request Count (Last 60s)</th>
+        </tr>
+        <tr th:each="entry : ${limits}">
+            <td th:text="${entry.key}">user</td>
+            <td th:text="${entry.value}">count</td>
+        </tr>
+    </table>
+</body>
+</html>
